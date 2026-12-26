@@ -35,8 +35,8 @@ final class JetStreamPublishFaultProxy {
     required this.publishSubject,
     required this.expectedStream,
     required this.fault,
-    required ServerSocket listener,
-  }) : _listener = listener {
+    required this._listener,
+  }) {
     _firstAckObserved.future.ignore();
     _firstNoRespondersForwarded.future.ignore();
     _retryHeld.future.ignore();

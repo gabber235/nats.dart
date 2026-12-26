@@ -294,9 +294,8 @@ void main() {
     test("authentication retries require explicit reconnect opt in", () {
       expect(NatsReconnectPolicy().retryAuthenticationFailures, isFalse);
       expect(
-        NatsReconnectPolicy(
-          retryAuthenticationFailures: true,
-        ).retryAuthenticationFailures,
+        NatsReconnectPolicy(retryAuthenticationFailures: true)
+            .retryAuthenticationFailures,
         isTrue,
       );
     });

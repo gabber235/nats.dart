@@ -340,11 +340,10 @@ final class NatsReconnectServerSelection {
 /// [servers] is an immutable credential free snapshot with the default
 /// round robin candidate first. [serverInfo] describes the lost generation.
 /// Return null to use the default candidate. The callback must be synchronous.
-typedef NatsReconnectServerSelector =
-    NatsReconnectServerSelection? Function(
-      List<NatsServer> servers,
-      NatsServerInfo serverInfo,
-    );
+typedef NatsReconnectServerSelector = NatsReconnectServerSelection? Function(
+  List<NatsServer> servers,
+  NatsServerInfo serverInfo,
+);
 
 /// Immutable Core connection options.
 final class NatsOptions {

@@ -2,6 +2,7 @@
 library;
 
 import "dart:io";
+import "dart:math";
 import "dart:typed_data";
 
 import "package:nats_core/nats_core.dart";
@@ -48,11 +49,11 @@ void main() {
           ],
         ),
       );
-      await jetStream.publish(
-        subject,
-        List<int>.generate(8192, (index) => index & 0xff),
-      );
-      await jetStream.publish(subject, const [7, 8, 9]);
+      await jetStream.publish(subject, const [1, 2, 3]);
+      // Random, so that compression cannot fit the snapshot in one chunk.
+      final random = Random(1);
+      final large = List<int>.generate(8192, (_) => random.nextInt(256));
+      await jetStream.publish(subject, large);
       await jetStream.deleteMessage(stream, BigInt.two);
       await jetStream.consumers.createPull(
         stream,
@@ -145,11 +146,10 @@ void main() {
         jetStream.getMessage(stream, BigInt.two),
         throwsA(isA<JetStreamApiException>()),
       );
-      expect((await jetStream.getMessage(stream, BigInt.from(3))).payload, [
-        7,
-        8,
-        9,
-      ]);
+      expect(
+        (await jetStream.getMessage(stream, BigInt.from(3))).payload,
+        large,
+      );
       expect((await jetStream.consumers.info(stream, consumer)).name, consumer);
     },
     skip: skipReason,

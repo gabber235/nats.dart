@@ -65,9 +65,8 @@ void main() {
         expect(await bucket.getBytes("wildcard-victim"), [7, 8, 9]);
       }
 
-      final beforeFailedStream = (await jetStream.streamInfo(
-        "OBJ_$bucketName",
-      )).messages;
+      final beforeFailedStream = (await jetStream.streamInfo("OBJ_$bucketName"))
+          .messages;
       await expectLater(
         bucket.putStream(
           JetStreamObjectMetadata(name: "failed-stream", chunkSize: 3),
@@ -130,9 +129,8 @@ void main() {
         throwsA(isA<JetStreamObjectIntegrityException>()),
       );
 
-      final messagesBeforeRace = (await jetStream.streamInfo(
-        "OBJ_$bucketName",
-      )).messages;
+      final messagesBeforeRace = (await jetStream.streamInfo("OBJ_$bucketName"))
+          .messages;
       Future<(List<int>, Object)> race(List<int> payload) async {
         try {
           return (
@@ -376,8 +374,14 @@ void main() {
       expect(before.storageBytes, greaterThan(BigInt.zero));
       expect(before.streamMessages, BigInt.two);
       expect(before.metadata, {"owner": "nats.dart"});
-      expect(before.systemMetadata["_nats.ver"], "2.14.6");
-      expect(before.systemMetadata["_nats.level"], "4");
+      expect(
+        before.systemMetadata["_nats.ver"],
+        connection.serverInfo.serverVersion,
+      );
+      expect(
+        before.systemMetadata["_nats.level"],
+        (await jetStream.accountInfo()).apiLevel.toString(),
+      );
       expect(before.compression, isTrue);
 
       final sealed = await bucket.seal();

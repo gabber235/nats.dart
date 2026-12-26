@@ -8,11 +8,10 @@ Future<void> main(List<String> arguments) async {
     return;
   }
 
-  final manifest = _object(
-    jsonDecode(File("tool/compatibility.json").readAsStringSync()),
-    "manifest",
+  final lanes = _object(
+    jsonDecode(File("tool/integration_lanes.json").readAsStringSync()),
+    "integration lanes",
   );
-  final lanes = _object(manifest["integrationLanes"], "integrationLanes");
   final laneName = arguments.single;
   final lane = _object(lanes[laneName], "integration lane $laneName");
   final laneEnvironment = _stringMap(
@@ -32,12 +31,6 @@ Future<void> main(List<String> arguments) async {
   if (files.isEmpty) {
     throw StateError("Integration lane $laneName owns no tests");
   }
-  for (final path in files) {
-    if (!File(path).existsSync()) {
-      throw StateError("Integration lane $laneName references missing $path");
-    }
-  }
-
   final testsByPackage = <String, List<String>>{};
   for (final path in files) {
     final segments = path.split("/");

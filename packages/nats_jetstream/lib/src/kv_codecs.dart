@@ -184,9 +184,9 @@ final class JetStreamKeyValuePathCodec implements JetStreamKeyValueKeyCodec {
           if (segment.isEmpty) {
             return "%";
           }
-          final escaped = Uri.encodeComponent(
-            segment,
-          ).replaceAll(".", "%2E").replaceAll("*", "%2A");
+          final escaped = Uri.encodeComponent(segment)
+              .replaceAll(".", "%2E")
+              .replaceAll("*", "%2A");
           if (!rooted && index == 0 && escaped == rootToken) {
             final first = escaped
                 .codeUnitAt(0)

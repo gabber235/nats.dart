@@ -1793,9 +1793,8 @@ final class NatsConnection {
     _requestMux.stopMany();
     _emit(NatsDraining(generation: _generation));
     unawaited(
-      _performDrain(
-        timeout,
-      ).then<void>(completion.complete, onError: completion.completeError),
+      _performDrain(timeout)
+          .then<void>(completion.complete, onError: completion.completeError),
     );
     return operation;
   }

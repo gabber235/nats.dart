@@ -81,9 +81,9 @@ void main() {
     expect(() => encoded.add(7), throwsUnsupportedError);
     expect(() => codecs.encodeValue(const [-1]), throwsFormatException);
     expect(
-      () => JetStreamKeyValueCodecs(
-        value: _RetainingValueCodec(const [256]),
-      ).encodeValue(const [0]),
+      () =>
+          JetStreamKeyValueCodecs(value: _RetainingValueCodec(const [256]))
+              .encodeValue(const [0]),
       throwsFormatException,
     );
   });

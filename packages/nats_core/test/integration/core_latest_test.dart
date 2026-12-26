@@ -172,9 +172,8 @@ void main() {
       await connection.closed;
 
       if (monitorUrl != null) {
-        await NatsMonitorClient(
-          Uri.parse(monitorUrl),
-        ).waitUntilClientGone(clientName);
+        await NatsMonitorClient(Uri.parse(monitorUrl))
+            .waitUntilClientGone(clientName);
       }
     },
     skip: skipReason,

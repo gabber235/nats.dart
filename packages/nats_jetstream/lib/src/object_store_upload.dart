@@ -18,11 +18,10 @@ import "package:nats_jetstream/src/object_store_stream.dart";
 import "package:nats_jetstream/src/object_store_wire.dart";
 
 /// Reads current metadata for an upload compare and set boundary.
-typedef JetStreamObjectInfoReader =
-    Future<JetStreamObjectInfo?> Function(
-      String objectName, {
-      bool showDeleted,
-    });
+typedef JetStreamObjectInfoReader = Future<JetStreamObjectInfo?> Function(
+  String objectName, {
+  bool showDeleted,
+});
 
 /// Uploads bounded chunks and commits metadata only after the source completes.
 Future<JetStreamObjectInfo> uploadJetStreamObject({

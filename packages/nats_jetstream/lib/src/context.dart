@@ -366,9 +366,8 @@ final class JetStreamContext {
     Stream<JetStreamFastBatchMessage> messages, {
     JetStreamFastBatchOptions? options,
   }) {
-    return JetStreamFastBatchPublisher(
-      connection,
-    ).publish(messages, options: options);
+    return JetStreamFastBatchPublisher(connection)
+        .publish(messages, options: options);
   }
 
   /// Convenience wrapper for an in memory fast ingest batch.

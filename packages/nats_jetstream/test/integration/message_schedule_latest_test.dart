@@ -71,9 +71,8 @@ void main() {
       expect(delivered.headers?.first("Nats-Schedule-Next"), "purge");
       expect((await jetStream.streamInfo(streamName)).messages, BigInt.one);
 
-      final beforeCancellation = (await jetStream.streamInfo(
-        streamName,
-      )).messages;
+      final beforeCancellation = (await jetStream.streamInfo(streamName))
+          .messages;
       final scheduled = await jetStream.scheduleMessage(
         "$schedulePrefix.future",
         const [1],

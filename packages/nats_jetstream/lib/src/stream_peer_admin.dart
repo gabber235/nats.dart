@@ -11,12 +11,11 @@ import "package:nats_jetstream/src/stream_wire.dart";
 import "package:nats_jetstream/src/wire_response.dart";
 
 /// Sends one raw stream peer removal request.
-typedef JetStreamPeerRemovalRequest =
-    Future<JetStreamWireResponse> Function(
-      String subject,
-      Map<String, Object?> body,
-      Duration timeout,
-    );
+typedef JetStreamPeerRemovalRequest = Future<JetStreamWireResponse> Function(
+  String subject,
+  Map<String, Object?> body,
+  Duration timeout,
+);
 
 /// Safe orchestration for one stream peer removal and topology reconciliation.
 final class JetStreamStreamPeerAdmin {
@@ -66,9 +65,10 @@ final class JetStreamStreamPeerAdmin {
 
   /// Removes one named server from a stream assignment and reconciles topology.
   ///
-  /// The mutation is sent exactly once. A `10075` response or Core transport
-  /// failure can follow a partial server mutation, so this method preserves the
-  /// cause and performs only safe information reads until [maximumWait].
+  /// The mutation is sent exactly once. A Core transport failure, or a
+  /// `10075` response of a server before 2.15, can follow a partial server
+  /// mutation, so this method preserves the cause and performs only safe
+  /// information reads until [maximumWait].
   Future<JetStreamPeerRemovalResult> removePeer(
     String stream,
     String server, {

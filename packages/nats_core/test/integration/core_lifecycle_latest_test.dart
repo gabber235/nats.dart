@@ -115,9 +115,8 @@ void main() {
       await outbound.unsubscribe();
       await eventListener.cancel();
       if (monitorUrl != null) {
-        await NatsMonitorClient(
-          Uri.parse(monitorUrl),
-        ).waitUntilClientGone(clientName);
+        await NatsMonitorClient(Uri.parse(monitorUrl))
+            .waitUntilClientGone(clientName);
       }
     },
     skip: skipReason,
@@ -182,9 +181,8 @@ void main() {
       await listener.cancel();
       await eventListener.cancel();
       if (monitorUrl != null) {
-        await NatsMonitorClient(
-          Uri.parse(monitorUrl),
-        ).waitUntilClientGone(clientName);
+        await NatsMonitorClient(Uri.parse(monitorUrl))
+            .waitUntilClientGone(clientName);
       }
     },
     skip: skipReason,

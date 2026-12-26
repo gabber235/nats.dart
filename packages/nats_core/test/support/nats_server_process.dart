@@ -143,10 +143,12 @@ final class NatsServerProcess {
       final decoded = jsonDecode(await utf8.decodeStream(response));
       if (decoded case {"connections": final List<Object?> connections}) {
         for (final connection in connections) {
-          if (connection case {
-            "name": final String name,
-            "subscriptions_list": final List<Object?> subscriptions,
-          } when name == clientName) {
+          if (connection
+              case {
+                "name": final String name,
+                "subscriptions_list": final List<Object?> subscriptions,
+              }
+              when name == clientName) {
             return subscriptions
                 .map(
                   (subscription) => switch (subscription) {

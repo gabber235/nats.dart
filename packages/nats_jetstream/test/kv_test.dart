@@ -93,9 +93,8 @@ void main() {
       throwsArgumentError,
     );
     expect(
-      JetStreamKeyValueLifetime.expiresAfter(
-        const Duration(seconds: 2),
-      ).wireValue,
+      JetStreamKeyValueLifetime.expiresAfter(const Duration(seconds: 2))
+          .wireValue,
       "2s",
     );
     expect(const JetStreamKeyValueLifetime.never().wireValue, "never");

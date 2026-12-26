@@ -11,21 +11,22 @@ import "package:nats_core/src/transport/transport.dart";
 void validateTransportOptions(NatsOptions options) {}
 
 /// Resolves every native address for one configured hostname.
-typedef NativeAddressResolver =
-    Future<List<InternetAddress>> Function(String host);
+typedef NativeAddressResolver = Future<List<InternetAddress>> Function(
+  String host,
+);
 
 /// Orders resolved addresses for one connection attempt.
-typedef NativeAddressOrderer =
-    List<InternetAddress> Function(List<InternetAddress> addresses);
+typedef NativeAddressOrderer = List<InternetAddress> Function(
+  List<InternetAddress> addresses,
+);
 
 /// Connects one resolved native address within its candidate budget.
-typedef NativeCandidateConnector =
-    Future<NatsTransport> Function(
-      NatsServer server,
-      InternetAddress address,
-      NatsTlsOptions tls,
-      Duration timeout,
-    );
+typedef NativeCandidateConnector = Future<NatsTransport> Function(
+  NatsServer server,
+  InternetAddress address,
+  NatsTlsOptions tls,
+  Duration timeout,
+);
 
 /// Connects a native socket transport.
 Future<NatsTransport> connectTransport(

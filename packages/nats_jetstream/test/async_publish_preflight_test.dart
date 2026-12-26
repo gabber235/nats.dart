@@ -53,12 +53,10 @@ void main() {
           scenario.payload,
           options: JetStreamPublishOptions(messageId: "preflight-id"),
         );
-        final failure = await _publishFailure(
-          pending,
-        ).timeout(const Duration(seconds: 2));
-        final drainFailure = await _drainFailure(
-          publisher,
-        ).timeout(const Duration(seconds: 2));
+        final failure = await _publishFailure(pending)
+            .timeout(const Duration(seconds: 2));
+        final drainFailure = await _drainFailure(publisher)
+            .timeout(const Duration(seconds: 2));
 
         expect(failure.cause, scenario.expectedCause);
         expect(

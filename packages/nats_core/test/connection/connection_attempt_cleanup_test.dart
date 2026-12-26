@@ -36,10 +36,8 @@ void main() {
     final drain = connection.drain();
 
     expect(nestedDrain, same(drain));
-    await Future.wait([
-      drain,
-      nestedClose!,
-    ]).timeout(const Duration(seconds: 1));
+    await Future.wait([drain, nestedClose!])
+        .timeout(const Duration(seconds: 1));
     await connection.closed.timeout(const Duration(seconds: 1));
     expect(drainingEvents, 1);
   });

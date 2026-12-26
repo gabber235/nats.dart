@@ -1,0 +1,207 @@
+{
+  "compatibility214": {
+    "environment": {
+      "NATS_EXPECTS_MESSAGE_TRACING": "true"
+    },
+    "prerequisites": [
+      "NATS_URL",
+      "NATS_MONITOR_URL",
+      "NATS_EXPECTS_MESSAGE_TRACING",
+      "NATS_EXPECTED_API_LEVEL"
+    ],
+    "files": [
+      "packages/nats_core/test/integration/core_latest_test.dart",
+      "packages/nats_core/test/integration/core_lifecycle_latest_test.dart",
+      "packages/nats_jetstream/test/integration/compatibility_baseline_test.dart"
+    ]
+  },
+  "compatibility212": {
+    "environment": {
+      "NATS_EXPECTS_MESSAGE_TRACING": "true"
+    },
+    "prerequisites": [
+      "NATS_URL",
+      "NATS_MONITOR_URL",
+      "NATS_EXPECTS_MESSAGE_TRACING",
+      "NATS_EXPECTED_API_LEVEL"
+    ],
+    "files": [
+      "packages/nats_core/test/integration/core_latest_test.dart",
+      "packages/nats_core/test/integration/core_lifecycle_latest_test.dart",
+      "packages/nats_jetstream/test/integration/compatibility_baseline_test.dart"
+    ]
+  },
+  "compatibility210": {
+    "environment": {
+      "NATS_EXPECTS_MESSAGE_TRACING": "false"
+    },
+    "prerequisites": [
+      "NATS_URL",
+      "NATS_MONITOR_URL",
+      "NATS_EXPECTS_MESSAGE_TRACING",
+      "NATS_EXPECTED_API_LEVEL"
+    ],
+    "files": [
+      "packages/nats_core/test/integration/core_latest_test.dart",
+      "packages/nats_core/test/integration/core_lifecycle_latest_test.dart",
+      "packages/nats_jetstream/test/integration/compatibility_baseline_test.dart"
+    ]
+  },
+  "coreLatest": {
+    "environment": {
+      "NATS_EXPECTS_MESSAGE_TRACING": "true"
+    },
+    "prerequisites": [
+      "NATS_URL",
+      "NATS_MONITOR_URL",
+      "NATS_EXPECTS_MESSAGE_TRACING"
+    ],
+    "files": [
+      "packages/nats_core/test/integration/core_latest_test.dart",
+      "packages/nats_core/test/integration/core_lifecycle_latest_test.dart"
+    ]
+  },
+  "jetStreamLatest": {
+    "prerequisites": [
+      "NATS_URL",
+      "NATS_MONITOR_URL",
+      "NATS_EXPECTED_API_LEVEL",
+      "NATS_DOMAIN_URL",
+      "NATS_DOMAIN_API_PREFIX"
+    ],
+    "files": [
+      "packages/nats_jetstream/test/integration/async_publish_fault_latest_test.dart",
+      "packages/nats_jetstream/test/integration/async_publish_latest_test.dart",
+      "packages/nats_jetstream/test/integration/atomic_fast_batch_latest_test.dart",
+      "packages/nats_jetstream/test/integration/compatibility_baseline_test.dart",
+      "packages/nats_jetstream/test/integration/consumer_delivery_latest_test.dart",
+      "packages/nats_jetstream/test/integration/consumer_management_latest_test.dart",
+      "packages/nats_jetstream/test/integration/direct_get_latest_test.dart",
+      "packages/nats_jetstream/test/integration/domain_routing_latest_test.dart",
+      "packages/nats_jetstream/test/integration/jetstream_account_stream_latest_test.dart",
+      "packages/nats_jetstream/test/integration/kv_codecs_transforms_latest_test.dart",
+      "packages/nats_jetstream/test/integration/kv_core_latest_test.dart",
+      "packages/nats_jetstream/test/integration/kv_management_latest_test.dart",
+      "packages/nats_jetstream/test/integration/kv_mirror_sources_latest_test.dart",
+      "packages/nats_jetstream/test/integration/message_schedule_latest_test.dart",
+      "packages/nats_jetstream/test/integration/message_ttl_constraints_latest_test.dart",
+      "packages/nats_jetstream/test/integration/object_store_crud_upload_latest_test.dart",
+      "packages/nats_jetstream/test/integration/object_store_integrity_limits_latest_test.dart",
+      "packages/nats_jetstream/test/integration/object_store_links_metadata_latest_test.dart",
+      "packages/nats_jetstream/test/integration/object_store_management_latest_test.dart",
+      "packages/nats_jetstream/test/integration/object_store_watch_adversarial_latest_test.dart",
+      "packages/nats_jetstream/test/integration/object_store_watch_latest_test.dart",
+      "packages/nats_jetstream/test/integration/ordered_consumer_latest_test.dart",
+      "packages/nats_jetstream/test/integration/publish_counter_latest_test.dart",
+      "packages/nats_jetstream/test/integration/stream_management_latest_test.dart",
+      "packages/nats_jetstream/test/integration/stream_source_latest_test.dart",
+      "packages/nats_jetstream/test/integration/stream_transfer_latest_test.dart"
+    ]
+  },
+  "ackSubjectV2Latest": {
+    "prerequisites": [
+      "NATS_URL"
+    ],
+    "files": [
+      "packages/nats_jetstream/test/integration/ack_subject_v2_latest_test.dart"
+    ]
+  },
+  "accountTierLatest": {
+    "prerequisites": [
+      "NATS_URL",
+      "NATS_TIER_USER_JWT_FILE"
+    ],
+    "files": [
+      "packages/nats_jetstream/test/integration/account_tier_latest_test.dart"
+    ]
+  },
+  "goInteropLatest": {
+    "prerequisites": [
+      "NATS_URL",
+      "NATS_GO_INTEROP_BINARY"
+    ],
+    "files": [
+      "packages/nats_jetstream/test/integration/go_interop_latest_test.dart"
+    ]
+  },
+  "reconnectLatest": {
+    "prerequisites": [
+      "NATS_SERVER_BINARY"
+    ],
+    "files": [
+      "packages/nats_core/test/integration/reconnect_latest_test.dart",
+      "packages/nats_core/test/integration/server_pool_latest_test.dart",
+      "packages/nats_core/test/integration/websocket_reconnect_latest_test.dart",
+      "packages/nats_jetstream/test/integration/kv_watch_reconnect_latest_test.dart",
+      "packages/nats_jetstream/test/integration/object_store_watch_reconnect_latest_test.dart",
+      "packages/nats_jetstream/test/integration/ordered_consumer_reconnect_latest_test.dart"
+    ]
+  },
+  "reconnectSuspendLatest": {
+    "prerequisites": [
+      "NATS_SERVER_BINARY"
+    ],
+    "files": [
+      "packages/nats_core/test/integration/reconnect_suspend_latest_test.dart",
+      "packages/nats_jetstream/test/integration/consumer_fetch_suspend_latest_test.dart"
+    ]
+  },
+  "jetStreamClusterLatest": {
+    "prerequisites": [
+      "NATS_SERVER_BINARY"
+    ],
+    "files": [
+      "packages/nats_jetstream/test/integration/cluster_failover_latest_test.dart",
+      "packages/nats_jetstream/test/integration/cluster_leader_stepdown_latest_test.dart",
+      "packages/nats_jetstream/test/integration/cluster_peer_removal_latest_test.dart"
+    ]
+  },
+  "tlsLatest": {
+    "prerequisites": [
+      "NATS_TLS_URL",
+      "NATS_TLS_FIRST_URL",
+      "NATS_CA",
+      "NATS_MTLS_URL",
+      "NATS_MTLS_CA",
+      "NATS_MTLS_CLIENT_CERT",
+      "NATS_MTLS_CLIENT_KEY",
+      "NATS_MTLS_OUTSIDER_CERT",
+      "NATS_MTLS_OUTSIDER_KEY"
+    ],
+    "files": [
+      "packages/nats_core/test/integration/tls_latest_test.dart"
+    ]
+  },
+  "webSocketLatest": {
+    "prerequisites": [
+      "NATS_WS_URL",
+      "NATS_WSS_URL",
+      "NATS_WS_CA"
+    ],
+    "files": [
+      "packages/nats_core/test/integration/websocket_latest_test.dart"
+    ]
+  },
+  "webSocketBrowserLatest": {
+    "prerequisites": [
+      "NATS_WS_URL",
+      "NATS_WSS_URL",
+      "CHROME_EXECUTABLE"
+    ],
+    "platform": "chrome",
+    "files": [
+      "packages/nats_core/test/browser/websocket_browser_latest_test.dart"
+    ]
+  },
+  "authLatest": {
+    "prerequisites": [
+      "NATS_AUTH_URL",
+      "NATS_TOKEN_AUTH_URL",
+      "NATS_CREDENTIALS_URL",
+      "NATS_CREDENTIALS_FILE"
+    ],
+    "files": [
+      "packages/nats_core/test/integration/auth_latest_test.dart"
+    ]
+  }
+}

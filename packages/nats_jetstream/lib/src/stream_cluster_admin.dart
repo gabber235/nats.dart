@@ -8,16 +8,17 @@ import "package:nats_jetstream/src/stream_wire.dart";
 import "package:nats_jetstream/src/wire_response.dart";
 
 /// Reads one stream topology with a per request deadline.
-typedef JetStreamStreamInfoRequest =
-    Future<JetStreamStreamInfo> Function(String stream, Duration timeout);
+typedef JetStreamStreamInfoRequest = Future<JetStreamStreamInfo> Function(
+  String stream,
+  Duration timeout,
+);
 
 /// Sends one raw leader stepdown request.
-typedef JetStreamLeaderStepDownRequest =
-    Future<JetStreamWireResponse> Function(
-      String subject,
-      Map<String, Object?> body,
-      Duration timeout,
-    );
+typedef JetStreamLeaderStepDownRequest = Future<JetStreamWireResponse> Function(
+  String subject,
+  Map<String, Object?> body,
+  Duration timeout,
+);
 
 /// Safe orchestration for stream leader stepdown and later convergence.
 final class JetStreamStreamClusterAdmin {

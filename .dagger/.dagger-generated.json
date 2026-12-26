@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "files": {
+    "cmd/nats-dart-dispatch/main.go": "91234653ada241e14a08518e47c2e69ea05c8375c0c242ba9a7fcaf6a048cc9d",
+    "dagger.gen.go": "7bd9ded40dbd0adec6504f9679234d0477104ca42143a4175468f3388ce41e23",
+    "internal/dagger/dagger.gen.go": "0a36f45167a8d4be44128934deb5c0df3d90000365478d4aefe2d377fc13f2cc",
+    "internal/dagger/entrypoint/main.dang": "0c134cf1879cf09985e22fbca1c238ac81b3fcac6f2d92ffffc7697f73a5454f"
+  }
+}

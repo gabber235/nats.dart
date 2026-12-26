@@ -1,0 +1,5 @@
+name = "nats-dart"
+
+[entrypoint]
+kind = "dang"
+source = "./internal/dagger/entrypoint"

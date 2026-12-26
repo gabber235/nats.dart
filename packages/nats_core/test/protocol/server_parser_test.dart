@@ -319,15 +319,15 @@ void main() {
 
     test("enforces control and payload bounds before allocation", () {
       expect(
-        () => ServerProtocolParser(
-          maxControlLineBytes: 4,
-        ).add(ascii.encode("PINGX")),
+        () =>
+            ServerProtocolParser(maxControlLineBytes: 4)
+                .add(ascii.encode("PINGX")),
         throwsA(isA<NatsProtocolException>()),
       );
       expect(
-        () => ServerProtocolParser(
-          maxPayloadBytes: 4,
-        ).add(ascii.encode("MSG a 1 5\r\n")),
+        () =>
+            ServerProtocolParser(maxPayloadBytes: 4)
+                .add(ascii.encode("MSG a 1 5\r\n")),
         throwsA(isA<NatsProtocolException>()),
       );
     });
