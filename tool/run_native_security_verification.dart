@@ -4,18 +4,6 @@ import "dart:io";
 
 import "../packages/nats_core/test/support/nats_server_process.dart";
 
-const nativeSecurityFixtureFiles = {
-  "ca.pem",
-  "server.pem",
-  "server.key",
-  "client.pem",
-  "client.key",
-  "outsider.pem",
-  "outsider.key",
-  "auth.conf",
-  "user.creds",
-};
-
 Future<void> main() async {
   final binary = Platform.environment["NATS_SERVER_BINARY"];
   if (binary == null || binary.isEmpty) {
@@ -24,7 +12,7 @@ Future<void> main() async {
 
   final environment = await NativeSecurityEnvironment.start(
     binary: binary,
-    fixtures: Directory("tool/native_security_fixtures"),
+    fixtures: Directory("tool/security_fixtures"),
   );
   try {
     final process = await Process.start(
@@ -72,7 +60,6 @@ final class NativeSecurityEnvironment {
     required String binary,
     required Directory fixtures,
   }) async {
-    validateNativeSecurityFixtures(fixtures);
     final root = await Directory.systemTemp.createTemp(
       "nats-dart-native-security-",
     );
@@ -163,9 +150,8 @@ final class NativeSecurityEnvironment {
         binary: binary,
         root: root,
         name: "credentials",
-        config: await File(
-          "$fixturePath${Platform.pathSeparator}auth.conf",
-        ).readAsString(),
+        config: await File("$fixturePath${Platform.pathSeparator}auth.conf")
+            .readAsString(),
       );
       servers["credentials"] = credentialsAuth;
 
@@ -209,23 +195,6 @@ final class NativeSecurityEnvironment {
         output.writeln(line);
       }
     }
-  }
-}
-
-void validateNativeSecurityFixtures(Directory fixtures) {
-  final missing =
-      nativeSecurityFixtureFiles
-          .where(
-            (name) => !File(
-              "${fixtures.path}${Platform.pathSeparator}$name",
-            ).existsSync(),
-          )
-          .toList(growable: false)
-        ..sort();
-  if (missing.isNotEmpty) {
-    throw StateError(
-      "Native security fixtures are missing: ${missing.join(", ")}",
-    );
   }
 }
 

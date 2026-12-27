@@ -19,15 +19,15 @@ void main() {
       Duration(microseconds: minimum.toInt()),
     );
     expect(
-      () => JetStreamNanoseconds(
-        firstInvalidPositive * BigInt.from(1000),
-      ).toDuration(),
+      () =>
+          JetStreamNanoseconds(firstInvalidPositive * BigInt.from(1000))
+              .toDuration(),
       throwsStateError,
     );
     expect(
-      () => JetStreamNanoseconds(
-        (minimum - BigInt.one) * BigInt.from(1000),
-      ).toDuration(),
+      () =>
+          JetStreamNanoseconds((minimum - BigInt.one) * BigInt.from(1000))
+              .toDuration(),
       throwsStateError,
     );
   });

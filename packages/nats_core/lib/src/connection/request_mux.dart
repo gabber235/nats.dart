@@ -8,18 +8,19 @@ import "package:nats_core/src/message.dart";
 import "package:nats_core/src/request_many.dart";
 
 /// Direct publication callback used by the internal request mux.
-typedef RequestPublisher =
-    Future<void> Function(
-      String subject,
-      List<int> payload, {
-      String? replySubject,
-      NatsHeaders? headers,
-      int? expectedEpoch,
-    });
+typedef RequestPublisher = Future<void> Function(
+  String subject,
+  List<int> payload, {
+  String? replySubject,
+  NatsHeaders? headers,
+  int? expectedEpoch,
+});
 
 /// Opens the request inbox without a user delivery queue.
-typedef RequestInboxOpener =
-    Future<void> Function(String subject, void Function(NatsMessage) onMessage);
+typedef RequestInboxOpener = Future<void> Function(
+  String subject,
+  void Function(NatsMessage) onMessage,
+);
 
 /// Closes the request inbox.
 typedef RequestInboxCloser = Future<void> Function();
@@ -28,14 +29,11 @@ typedef RequestInboxCloser = Future<void> Function();
 final class RequestMux {
   /// Creates a mux using one direct inbox and publication path.
   RequestMux({
-    required RequestInboxOpener openInbox,
-    required RequestInboxCloser closeInbox,
-    required RequestPublisher publish,
+    required this._openInbox,
+    required this._closeInbox,
+    required this._publish,
     String? inboxPrefix,
-  }) : _openInbox = openInbox,
-       _closeInbox = closeInbox,
-       _publish = publish,
-       _inboxPrefix = inboxPrefix ?? "_INBOX.${_randomToken(22)}";
+  }) : _inboxPrefix = inboxPrefix ?? "_INBOX.${_randomToken(22)}";
 
   final RequestInboxOpener _openInbox;
   final RequestInboxCloser _closeInbox;

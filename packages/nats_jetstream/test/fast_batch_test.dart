@@ -141,12 +141,10 @@ void main() {
     });
 
     test("decodes gaps without turning them into acknowledgements", () {
-      final control =
-          decodeFastBatchControl(
-                utf8.encode('{"type":"gap","last_seq":10,"seq":15}'),
-                "_INBOX.batch.gap",
-              )
-              as FastBatchGap;
+      final control = decodeFastBatchControl(
+        utf8.encode('{"type":"gap","last_seq":10,"seq":15}'),
+        "_INBOX.batch.gap",
+      ) as FastBatchGap;
 
       expect(control.value.expectedSequence, BigInt.from(10));
       expect(control.value.receivedSequence, BigInt.from(15));
@@ -160,15 +158,13 @@ void main() {
     });
 
     test("decodes per message API errors", () {
-      final control =
-          decodeFastBatchControl(
-                utf8.encode(
-                  '{"type":"err","seq":10,"error":{"code":400,'
-                  '"err_code":10071,"description":"wrong last sequence"}}',
-                ),
-                "_INBOX.batch.error",
-              )
-              as FastBatchError;
+      final control = decodeFastBatchControl(
+        utf8.encode(
+          '{"type":"err","seq":10,"error":{"code":400,'
+          '"err_code":10071,"description":"wrong last sequence"}}',
+        ),
+        "_INBOX.batch.error",
+      ) as FastBatchError;
 
       expect(control.value.batchSequence, BigInt.from(10));
       expect(control.value.error.code, 400);
@@ -176,14 +172,10 @@ void main() {
     });
 
     test("decodes final batch evidence", () {
-      final control =
-          decodeFastBatchControl(
-                utf8.encode(
-                  '{"stream":"ORDERS","seq":19,"batch":"batch1","count":7}',
-                ),
-                "_INBOX.batch.final",
-              )
-              as FastBatchFinalAck;
+      final control = decodeFastBatchControl(
+        utf8.encode('{"stream":"ORDERS","seq":19,"batch":"batch1","count":7}'),
+        "_INBOX.batch.final",
+      ) as FastBatchFinalAck;
 
       expect(control.stream, "ORDERS");
       expect(control.sequence, BigInt.from(19));

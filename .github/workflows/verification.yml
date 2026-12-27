@@ -25,12 +25,15 @@ jobs:
       - name: Verify
         uses: dagger/dagger-for-github@27b130bf0f79a7f6fbbbe0fbca6760dc9bb40a77 # v8.4.1
         with:
-          version: v0.21.9
+          version: v1.0.0
           check: "**"
           enable-github-summary: "true"
+        env:
+          # The runner has four cores, and some lanes measure time.
+          DAGGER_CHECK_PARALLEL: "4"
 
   native:
-    name: Native ${{ matrix.os }}
+    name: Native ${{ matrix.os }}, Dart ${{ matrix.sdk }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
@@ -40,14 +43,25 @@ jobs:
           - ubuntu-24.04
           - macos-15
           - windows-2025
+        sdk:
+          - 3.14.5
+        include:
+          - os: ubuntu-24.04
+            sdk: 3.15.0-235.2.beta
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Dart
-        uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d # v1
+        uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
         with:
-          sdk: "3.13.2"
+          sdk: ${{ matrix.sdk }}
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: tool/nats_server/go.mod
+          cache-dependency-path: tool/nats_server/go.sum
 
       - name: Verify native package behavior
         run: dart run tool/run_native_verification.dart

@@ -94,9 +94,8 @@ void main() {
       );
       final publication = await harness.peer.nextPublication("orders.one");
       expect(
-        NatsHeaders.parse(
-          publication.headerBytes,
-        ).first("Nats-Expected-Stream"),
+        NatsHeaders.parse(publication.headerBytes)
+            .first("Nats-Expected-Stream"),
         "ORDERS",
       );
       await harness.peer.sendMessage(
@@ -225,9 +224,8 @@ void main() {
       );
       final publication = await harness.peer.nextPublication(scenario.subject);
       expect(
-        NatsHeaders.parse(
-          publication.headerBytes,
-        ).first("Nats-Expected-Stream"),
+        NatsHeaders.parse(publication.headerBytes)
+            .first("Nats-Expected-Stream"),
         "ORDERS",
       );
       await harness.peer.sendMessage(

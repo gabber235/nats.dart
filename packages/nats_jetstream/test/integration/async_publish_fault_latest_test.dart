@@ -476,9 +476,8 @@ final class _PublishFaultFixture {
   JetStreamAsyncPublisher createPublisher(
     JetStreamAsyncPublisherOptions options,
   ) {
-    final publisher = JetStreamContext(
-      publishConnection,
-    ).createAsyncPublisher(options: options);
+    final publisher = JetStreamContext(publishConnection)
+        .createAsyncPublisher(options: options);
     _publishers.add(publisher);
     return publisher;
   }

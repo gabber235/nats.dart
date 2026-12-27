@@ -73,7 +73,10 @@ void main() {
       expect(status.maximumBytes, BigInt.from(2097152));
       expect(status.storage, JetStreamStorage.memory);
       expect(status.metadata, containsPair("owner", "after"));
-      expect(status.systemMetadata, containsPair("_nats.ver", "2.14.6"));
+      expect(
+        status.systemMetadata,
+        containsPair("_nats.ver", connection.serverInfo.serverVersion),
+      );
       expect(status.compression, isTrue);
       expect(await updated.getString("text"), text);
 

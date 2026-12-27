@@ -58,10 +58,13 @@ final class JetStreamPeerRemovalAccepted
   StackTrace? get ambiguityCauseStackTrace => null;
 }
 
-/// NATS returned peer remap error `10075` after possible partial mutation.
+/// NATS returned peer remap error `10075`: no server could replace the peer.
+///
+/// NATS Server 2.15 refuses the removal and keeps the peer. Older servers may
+/// have removed it already.
 final class JetStreamPeerRemovalRemapFailed
     extends JetStreamPeerRemovalMutationResult {
-  /// Creates a partial mutation result from the exact server rejection.
+  /// Creates a rejected mutation result from the exact server rejection.
   const JetStreamPeerRemovalRemapFailed(this.error);
 
   /// Exact `10075` API rejection returned by NATS.

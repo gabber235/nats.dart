@@ -31,10 +31,11 @@ client exists.
 
 ## Verified scope
 
-* Dart 3.13.2 is the primary SDK. A mandatory Dart 3.11.0 lane resolves the
-  locked dependency graph and executes the complete unit suite.
-* Flutter 3.47.2 compiles and tests a real consumer importing both packages.
-* NATS Server 2.14.6 is mandatory. Baseline lanes cover 2.12.15 and 2.10.29.
+* Dart 3.14.5 is the primary SDK and the oldest supported minor version. CI also
+  runs the native verification on the Dart 3.15 beta.
+* Flutter 3.50.4 compiles and tests a real consumer importing both packages.
+* NATS Server 2.15.4 is mandatory. Baseline lanes cover 2.14.11, 2.12.15 and
+  2.10.29.
 * Core covers TCP, TLS, WebSocket, reconnect, authentication, request, and
   drain on the native VM plus real Chromium.
 * JetStream covers streams, consumers, publish, KV, and Object Store, including
@@ -395,111 +396,76 @@ retrying them.
 
 Requirements:
 
-* Docker or another Dagger compatible container engine.
-* Dagger 0.21.9.
-* Dart 3.13.2 for direct host commands.
+* Dagger 1.0.0 with Docker or another compatible container engine, for the
+  container checks.
+* Dart 3.14 and Go 1.27, for direct host commands.
 
-Run the same mandatory container checks as CI:
-
-```sh
-dagger check
-```
-
-Useful focused lanes:
+Run the same container checks as CI. The limit keeps timing sensitive lanes from
+starving each other:
 
 ```sh
-dagger call unit stdout
-dagger call api-docs stdout
-dagger call external-git-consumer stdout
-dagger call external-flutter-git-consumer stdout
-dagger call minimum-sdk stdout
-dagger call flutter-consumer stdout
-dagger call flutter-browser-consumer stdout
-dagger call core-latest stdout
-dagger call jet-stream-latest stdout
-dagger call jet-stream-protocol-latest stdout
-dagger call jet-stream-cluster-latest stdout
-dagger call ordered-consumer-latest stdout
-dagger call object-store-latest stdout
-dagger call reconnect-latest stdout
-dagger call reconnect-suspend-latest stdout
-dagger call stream-transfer-latest stdout
-dagger call go-interop-latest stdout
-dagger call tls-latest
-dagger call auth-latest stdout
-dagger call web-socket-latest stdout
-dagger call soak-smoke stdout
+dagger check --parallel 4
 ```
 
-Run the reproducible 30 minute resilience soak locally with the same function
-used by scheduled CI:
+`dagger check -l` lists every check. Name one to run it alone:
+
+```sh
+dagger check NatsDart.coreLatest
+```
+
+Run the reproducible 30 minute soak that CI schedules every night:
 
 ```sh
 dagger call soak --duration-seconds=1800 --seed=20260902 stdout
 ```
 
-The seed and failing iteration are printed on failure. The short smoke uses the
-same operation engine and runs as a mandatory Dagger check.
-
-The Flutter consumer check uses the exact Flutter 3.47.2 Linux AMD64 image.
-GitHub Linux runners execute it natively. Apple Silicon executes it through
-container emulation because the official Flutter Linux release is available
-only for AMD64. Each Flutter subprocess has a 15 minute bound. The check
-asserts the Flutter version, framework revision, effective user, and HOME
-before compiling both public packages. Its application lockfile is checked in
-and enforced. A separate check runs NKey signing through Flutter's Chrome
-debug compiler in Dagger.
+The seed and failing iteration are printed on failure. The short smoke check
+uses the same operations.
 
 Fast host feedback:
 
 ```sh
-dart format --output=none --set-exit-if-changed packages test tool
+dart format packages test tool
 dart analyze --fatal-infos --fatal-warnings
 dart run tool/run_unit_tests.dart
-dart doc --output build/docs/nats-core packages/nats_core
-dart doc --output build/docs/nats-jetstream packages/nats_jetstream
 ```
 
-Run the complete host verification used by native CI:
+Run the verification that native CI runs on Linux, macOS and Windows:
 
 ```sh
 dart run tool/run_native_verification.dart
 ```
 
-This command downloads the pinned official NATS Server archive when its
-verified cache is absent. It enforces dependency resolution, analysis, unit
-tests, reconnect integration, and native security integration against that
-executable. Mandatory Dagger verification separately owns formatting and API
-documentation generation.
+It builds the NATS Server pinned in
+[`tool/nats_server/go.mod`](tool/nats_server/go.mod), then runs the analyzer, the
+unit tests, and the reconnect, TLS, WebSocket and authentication tests against
+that executable.
 
-Version pins and integration ownership live in
-[`tool/compatibility.json`](tool/compatibility.json). The browser lane uses a
-digest pinned official Selenium image containing Chromium. TLS test
-certificates are checked in under `tool/test_certs` with a test only private
-key. It proves WS, WSS, exact origin allow and deny, certificate rejection,
-repeated NATS message headers, official nats.go exchange, discovered server
-reconnect, path retention, and subscription replay. Chromium owns certificate
-trust and exposes only a generic WebSocket failure to Dart. Mutual TLS and
-account credentials are generated inside Dagger for each content addressed
-fixture execution. Native CI instead uses unmistakably test only credentials
-and private keys from
-[`tool/native_security_fixtures`](tool/native_security_fixtures). They protect
-no service or production data. Every single server Dagger lane requires ordinary
-health, optional JetStream health, and a separate authenticated connect plus
-flush before tests begin. The probe has one 20 second deadline and reports its
-last observation while Dagger retains server logs in the trace. Native CI
-downloads the exact official NATS Server 2.14.6 archive for its operating
-system and architecture, verifies SHA256 before extraction, and runs portable
-reconnect, TLS, TLS first, mutual TLS, WS, WSS, username, token, NKey, and JWT
-credentials verification against the real executable. Native runners need
-neither Go nor OpenSSL. Linux and macOS also run the process suspension lane.
-Dagger keeps its corresponding container lanes mandatory. Sanitized local
-native verification evidence is written under `build/verification-evidence`.
-It is not uploaded.
-CI calls Dagger from
-[`.github/workflows/verification.yml`](.github/workflows/verification.yml).
-The scheduled soak lives in
-[`.github/workflows/resilience.yml`](.github/workflows/resilience.yml).
+### Integration tests
+
+[`tool/integration_lanes.json`](tool/integration_lanes.json) lists the lanes: the
+test files each one runs, and what must be present before it starts. A unit test
+fails when an integration test belongs to no lane. The checks themselves are
+defined in [`.dagger/main.go`](.dagger/main.go).
+
+The certificates, keys and credentials in
+[`tool/security_fixtures`](tool/security_fixtures) are public and protect
+nothing. The browser lane tells Chromium to trust the key of the server
+certificate by its hash in `.dagger/main.go`, so replace both together.
+
+### Upgrading
+
+| What | Where |
+| --- | --- |
+| Dart, Flutter, Go, browser and NATS Server images | `.dagger/main.go` |
+| NATS Server of the native verification | `tool/nats_server/go.mod` |
+| Dart of the native verification, Dagger | `.github/workflows` |
+| Official Go client | `tool/go_interop`, `tool/go_browser_fixture`, `tool/go_tier_fixture` |
+| Dagger Go SDK | `dagger lock update`, then `dagger generate` |
+| Flutter consumer lockfile | `dagger call flutter-consumer-lock export --path tool/flutter_consumer/pubspec.lock` |
+
+The formatter follows the Dart version, so run it with the pinned one.
+
 Runnable package examples live in
 [`packages/nats_core/example`](packages/nats_core/example) and
 [`packages/nats_jetstream/example`](packages/nats_jetstream/example).

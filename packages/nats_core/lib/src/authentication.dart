@@ -174,8 +174,9 @@ abstract interface class NatsAuthentication {
 }
 
 /// Callback resolving credentials for one handshake.
-typedef NatsAuthProvider =
-    Future<NatsConnectCredentials> Function(NatsAuthContext context);
+typedef NatsAuthProvider = Future<NatsConnectCredentials> Function(
+  NatsAuthContext context,
+);
 
 final class _UserPasswordAuthentication implements NatsAuthentication {
   const _UserPasswordAuthentication(this.username, this.password);

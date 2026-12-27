@@ -23,9 +23,9 @@ void main() {
       ], headers: NatsHeaders(entries: [MapEntry(header, "caller")]));
 
       expect(
-        () => JetStreamContext(
-          harness.connection,
-        ).publishAtomicBatch([message], batchId: "expected"),
+        () =>
+            JetStreamContext(harness.connection)
+                .publishAtomicBatch([message], batchId: "expected"),
         throwsArgumentError,
       );
       expect(harness.peer.publications, isEmpty);

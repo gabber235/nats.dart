@@ -5,7 +5,7 @@ publish_to: none
 repository: https://github.com/gabber235/nats.dart
 
 environment:
-  sdk: ">=3.11.0 <4.0.0"
+  sdk: ">=3.14.0 <4.0.0"
 
 resolution: workspace
 

@@ -7,8 +7,10 @@ import "package:nats_core/src/message.dart";
 import "package:nats_core/src/request_many.dart";
 
 /// Creates one request lifecycle timer.
-typedef RequestTimerFactory =
-    Timer Function(Duration duration, void Function() callback);
+typedef RequestTimerFactory = Timer Function(
+  Duration duration,
+  void Function() callback,
+);
 
 Timer _createTimer(Duration duration, void Function() callback) {
   return Timer(duration, callback);
@@ -20,12 +22,10 @@ final class RequestManyState implements NatsRequestMany {
   RequestManyState({
     required this.subject,
     required this.options,
-    required void Function() onTerminal,
-    required void Function(int dropped) onOverflow,
-    RequestTimerFactory timerFactory = _createTimer,
-  }) : _onTerminal = onTerminal,
-       _onOverflow = onOverflow,
-       _timerFactory = timerFactory {
+    required this._onTerminal,
+    required this._onOverflow,
+    this._timerFactory = _createTimer,
+  }) {
     _controller = StreamController<NatsMessage>(
       sync: true,
       onListen: _schedule,
